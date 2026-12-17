@@ -19,29 +19,11 @@ public class InvestmentCalculatorFunctions
     /// for a specified number of months at a given annual interest rate.
     /// </summary>
     [Function(nameof(CalculateInvestment))]
-    [OpenApiOperation(
-        operationId: "CalculateInvestment",
-        tags: new[] { "Investment" },
-        Summary = "Calculate investment returns",
-        Description = "Calculates the future value of regular monthly investments with compound interest. " +
-                      "The calculation assumes investments are made at the beginning of each month and " +
-                      "interest is compounded monthly.")]
-    [OpenApiRequestBody(
-        contentType: "application/json",
-        bodyType: typeof(InvestmentRequest),
-        Required = true,
-        Description = "Investment parameters including monthly investment amount, number of months, and annual interest rate")]
-    [OpenApiResponseWithBody(
-        statusCode: HttpStatusCode.OK,
-        contentType: "application/json",
-        bodyType: typeof(InvestmentResult),
-        Description = "Investment calculation results including final value, total invested, and total interest earned")]
-    [OpenApiResponseWithoutBody(
-        statusCode: HttpStatusCode.BadRequest,
-        Description = "Invalid request parameters (e.g., negative values or zero months)")]
-    public async Task<HttpResponseData> CalculateInvestment(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "investment/calculate")] HttpRequestData req,
-        FunctionContext executionContext)
+    [OpenApiOperation(operationId: "CalculateInvestment", tags: new[] { "Investment" }, Summary = "Calculate investment returns", Description = "Calculates the future value of regular monthly investments with compound interest. The calculation assumes investments are made at the beginning of each month and interest is compounded monthly.")]
+    [OpenApiRequestBody("application/json", typeof(InvestmentRequest), Required = true, Description = "Investment parameters including monthly investment amount, number of months, and annual interest rate")]
+    [OpenApiResponseWithBody(HttpStatusCode.OK, "application/json", typeof(InvestmentResult), Description = "Investment calculation results including final value, total invested, and total interest earned")]
+    [OpenApiResponseWithoutBody(HttpStatusCode.BadRequest, Description = "Invalid request parameters (e.g., negative values or zero months)")]
+    public async Task<HttpResponseData> CalculateInvestment([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "investment/calculate")] HttpRequestData req)
     {
         var request = await req.ReadFromJsonAsync<InvestmentRequest>();
         
